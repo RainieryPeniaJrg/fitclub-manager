@@ -9,10 +9,10 @@
 | PR-01.c | Reiniciar; intentar SOC-001 con otro nombre | Rechazo simulado; ficha inicial sin cambios |
 | PR-02.a | Crear SOC-004; asociar 01/12/2026–31/12/2026 | Fechas y confirmación, acceso a consulta |
 | PR-02.b | Crear SOC-004; asociar 31/12/2026–01/12/2026 | Error textual, conservar fechas, sin confirmación |
-| PR-03.a | SOC-004 con fechas válidas; consultar 15/12/2026 | Ficha y estado Vigente |
-| PR-03.b | Mismo socio; consultar 30/11/2026 | Pendiente |
-| PR-03.c | Mismo socio; consultar 01/01/2027 | Vencida |
-| PR-03.d | Tras consulta exitosa, consultar SOC-999 | No encontrado; sin ficha anterior |
+| PR-03.a | Reiniciar; registrar SOC-004 y asociar 01/12/2026–31/12/2026; fecha simulada de consulta 15/12/2026 | Ficha y estado Vigente |
+| PR-03.b | Reiniciar; registrar SOC-004 y asociar 01/12/2026–31/12/2026; fecha simulada de consulta 30/11/2026 | Pendiente |
+| PR-03.c | Reiniciar; registrar SOC-004 y asociar 01/12/2026–31/12/2026; fecha simulada de consulta 01/01/2027 | Vencida |
+| PR-03.d | Reiniciar; registrar SOC-004 y asociar 01/12/2026–31/12/2026; fecha simulada de consulta 15/12/2026; consultar SOC-004 y luego SOC-999 sin recarga | No encontrado; sin ficha anterior |
 | PR-04.a | Ana Pérez, ID vacío; corregir SOC-004 | Error «Identificador obligatorio» vinculado al campo; registro tras corrección |
 
 **PR-03.e** (`01/12/2026` y `31/12/2026` inclusivos) es una comprobación técnica adicional, no un undécimo caso académico.

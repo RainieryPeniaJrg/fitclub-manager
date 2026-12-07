@@ -6,6 +6,7 @@ import test from 'node:test';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pages = ['index.html', 'assets/styles.css', 'src/app.js', 'src/rules.js', 'src/state.js', 'src/views.js'];
+const privateContextPattern = /\/home\/[a-z][a-z0-9_-]+|[a-z][a-z0-9_-]*:\d{5}|tail[0-9a-f]{8}|matr[ií]cula|entrevistad[oa]\s+[A-ZÁÉÍÓÚÑ]/i;
 
 function listFiles(dir, base = dir) {
   if (!existsSync(dir)) return [];
@@ -22,11 +23,16 @@ test('Pages contiene solo los seis archivos estáticos y coincide con la fuente'
   }
 });
 
+test('el propio test no contiene rutas, puertos o tailnet de esta máquina', () => {
+  const source = readFileSync(fileURLToPath(import.meta.url), 'utf8');
+  assert.doesNotMatch(source, privateContextPattern);
+});
+
 test('documentos académicos y datos de origen no entran al repositorio público', () => {
   for (const path of ['AGENTS.md', 'entregables', 'entrega-tecnica', '06_REGISTROS_EQUIPO.md']) {
     assert.equal(existsSync(join(root, path)), false, path);
   }
   const text = ['README.md', 'documentacion/PLAN_IMPLEMENTACION.md', 'documentacion/PR_CASOS.md']
     .map((path) => readFileSync(join(root, path), 'utf8')).join('\n');
-  assert.doesNotMatch(text, /\/home\/ray|laptop:18450|tail6fbe70|matr[ií]cula|entrevistad[oa]\s+[A-ZÁÉÍÓÚÑ]/i);
+  assert.doesNotMatch(text, privateContextPattern);
 });
